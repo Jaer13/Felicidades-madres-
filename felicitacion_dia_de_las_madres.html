@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Día de las Madres</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    display: grid; place-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at 50% 38%, #ffe8f0 0, #ffd4e3 45%, #f7b9d0 100%);
+    color: #8e365c;
+  }
+  .scene { position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; text-align: center; }
+  h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 6vw, 2.8rem); font-weight: normal; color: #a13d68; text-shadow: 0 2px 8px #fff8; }
+  .subtitle { margin: 0 0 35px; font-family: Arial, sans-serif; font-size: .95rem; color: #a85c7b; letter-spacing: .04em; }
+  .envelope-wrap { position: relative; width: min(290px, 78vw); height: 190px; perspective: 900px; filter: drop-shadow(0 14px 18px #b95d8050); }
+  .envelope { position: absolute; inset: 0; background: #fff7fa; border-radius: 7px; overflow: visible; }
+  .envelope:before { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, transparent 49.5%, #f5b5cb 50%) left/50% 100% no-repeat, linear-gradient(215deg, transparent 49.5%, #f8c4d5 50%) right/50% 100% no-repeat; z-index: 2; }
+  .front { position: absolute; inset: 0; background: linear-gradient(35deg, #f8c4d5 49.5%, transparent 50%) left bottom/50% 100% no-repeat, linear-gradient(-35deg, #f5b5cb 49.5%, transparent 50%) right bottom/50% 100% no-repeat; z-index: 3; }
+  .flap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #f3a9c3; clip-path: polygon(0 0, 100% 0, 50% 57%); transform-origin: top; transition: transform .85s ease; z-index: 4; }
+  .seal { position: absolute; z-index: 5; top: 48%; left: 50%; transform: translate(-50%,-50%); width: 43px; height: 43px; border-radius: 50%; background: #c75b83; color: white; display: grid; place-items: center; font-size: 23px; box-shadow: 0 2px 7px #9f3c6250; transition: opacity .3s; }
+  .letter { position: absolute; z-index: 1; left: 8%; right: 8%; bottom: 8px; height: 84%; padding: 17px 12px; background: #fffdfd; border-radius: 5px; color: #a34b6d; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; transition: transform .9s ease .2s; }
+  .open .flap { transform: rotateX(180deg); z-index: 0; }
+  .open .letter { transform: translateY(-105px); z-index: 5; }
+  .open .seal { opacity: 0; }
+  button { margin-top: 30px; border: 0; border-radius: 999px; padding: 13px 42px; background: #c65380; color: white; font-size: 1rem; letter-spacing: .05em; box-shadow: 0 6px 15px #a83e6b45; cursor: pointer; transition: transform .2s, background .2s; }
+  button:hover { transform: translateY(-2px); background: #ad3f6b; }
+  .message { display: none; max-width: 520px; margin-top: 22px; padding: 22px 24px; border: 1px solid #f2b5ca; border-radius: 18px; background: #fff8fbdd; box-shadow: 0 8px 25px #a83e6b20; animation: appear .8s ease both; }
+  .message h2 { margin: 0 0 12px; font-size: 1.7rem; font-weight: normal; color: #b34370; }
+  .message p { margin: 8px 0; font-family: Arial, sans-serif; line-height: 1.65; color: #85516a; }
+  .signature { font-style: italic; color: #b34370 !important; }
+  .butterfly { position: fixed; bottom: -50px; font-size: 25px; opacity: .75; animation: floatUp linear infinite; pointer-events: none; filter: drop-shadow(0 2px 2px #fff8); }
+  .b1 { left: 8%; animation-duration: 13s; animation-delay: -3s; }
+  .b2 { left: 25%; font-size: 19px; animation-duration: 17s; animation-delay: -9s; }
+  .b3 { left: 75%; animation-duration: 15s; animation-delay: -6s; }
+  .b4 { left: 91%; font-size: 21px; animation-duration: 19s; animation-delay: -12s; }
+  .b5 { left: 53%; font-size: 17px; animation-duration: 18s; animation-delay: -4s; }
+  @keyframes floatUp { 0% { transform: translate(0,0) rotate(-15deg); } 50% { transform: translate(35px,-55vh) rotate(18deg); } 100% { transform: translate(-20px,-115vh) rotate(-12deg); } }
+  @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-height: 700px) { .scene { justify-content: flex-start; padding-top: 24px; } h1 { font-size: 1.8rem; } .subtitle { margin-bottom: 20px; } .envelope-wrap { height: 160px; } .message { margin-top: 15px; padding: 15px; } button { margin-top: 20px; } }
+</style>
+</head>
+<body>
+  <div class="butterfly b1">🦋</div><div class="butterfly b2">🦋</div>
+  <div class="butterfly b3">🦋</div><div class="butterfly b4">🦋</div><div class="butterfly b5">🦋</div>
+  <main class="scene">
+    <h1>¡Feliz Día de las Madres!</h1>
+    <p class="subtitle">Un pequeño detalle hecho con mucho cariño</p>
+    <div class="envelope-wrap" id="envelopeWrap" aria-label="Sobre cerrado">
+      <div class="envelope">
+        <div class="letter">Con todo mi cariño,<br>un mensaje especial para ti… 💗</div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="seal">♥</div>
+      </div>
+    </div>
+    <button id="openButton" type="button">Abrir</button>
+    <section class="message" id="message" aria-live="polite">
+      <h2>¡Feliz Día de las Madres! 💐</h2>
+      <p>Hoy quiero desearte un día lleno de amor, alegría y momentos bonitos. Gracias por todo el cariño, la paciencia y la dedicación que das cada día.</p>
+      <p>Que nunca te falten motivos para sonreír y que recibas todo lo hermoso que mereces. Eres una persona muy especial.</p>
+      <p class="signature">Con mucho cariño. 💗</p>
+    </section>
+  </main>
+<script>
+  const button = document.getElementById('openButton');
+  const envelope = document.getElementById('envelopeWrap');
+  const message = document.getElementById('message');
+  button.addEventListener('click', () => {
+    envelope.classList.add('open');
+    envelope.setAttribute('aria-label', 'Sobre abierto');
+    message.style.display = 'block';
+    button.textContent = '¡Feliz día! 💗';
+    button.disabled = true;
+  });
+</script>
+</body>
+</html>
